@@ -5,6 +5,8 @@ Le modèle est un ShuffleNetV2 ×0,5 préentraîné sur ImageNet, adapté aux
 Les blocs `conv1`, `stage2` et `stage3` sont gelés, statistiques BatchNorm comprises.
 Le modèle compte 353 067 paramètres, dont 299 883 entraînables.
 
+***Nous avons également réalisé un [diaporama de présentation de notre projet](https://canva.link/tip-4tc1-constant-nadler-prioux-vallee).***
+
 ## Reproduire l'entraînement
 
 Placez le jeu Food-11 officiel dans `data/food-11/`, avec les images de
