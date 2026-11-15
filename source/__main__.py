@@ -91,7 +91,7 @@ def train(data, output, resume):
     model = load_model(len(CLASSES), pretrained=not resume)
     model.to(memory_format=torch.channels_last)
     # Gel
-    # Seuls stage4 et la tête de classification sont entraînés
+    # stage4, conv5 et la tête de classification restent entraînables
     frozen = model.conv1, model.stage2, model.stage3
     for block in frozen:
         block.requires_grad_(False)
@@ -147,18 +147,17 @@ def main():
     # Arguments 
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
-    # ---- Sous-commande train : python script.py train [options] ----
+    # ---- Sous-commande train : python -m source train [options] ----
     training = commands.add_parser("train", help="Entraîne et choisit le meilleur checkpoint en validation.")
     training.add_argument("--data-dir", type=Path, default=DEFAULT_OUTPUT) # jeu équilibré (train/validation)
     training.add_argument("--output", type=Path, default=Path("results")) # dossier des checkpoints et de l'historique
     training.add_argument("--resume", action="store_true") # reprendre depuis le dernier checkpoint
 
-    # ---- Sous-commande predict : python script.py predict [options] ----
+    # ---- Sous-commande predict : python -m source predict [options] ----
     prediction = commands.add_parser("predict", help="Exporte les prédictions du meilleur checkpoint.")
     prediction.add_argument("--checkpoint", type=Path, default=Path("results/shufflenet05.pth")) # checkpoint produit par train
     prediction.add_argument("--test-dir", type=Path, default=DEFAULT_OUTPUT / "test") # images de test à prédire
     prediction.add_argument("--output", type=Path, default=Path("results/predictions.json")) # fichier de prédictions
-args = parser.parse_args()
     args = parser.parse_args()
 
     torch.set_num_threads(4)
